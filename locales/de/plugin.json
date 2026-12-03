@@ -1,0 +1,24 @@
+{
+  "response": {
+    "greet": {
+      "label": "Beispiel: grüßen",
+      "name": "Name"
+    }
+  },
+  "composite": {
+    "banner": {
+      "name": "Beispiel-Banner",
+      "description": "Zeigt den letzten Gruß."
+    }
+  },
+  "group": {
+    "look": "Aussehen"
+  },
+  "setting": {
+    "color": "Farbe",
+    "size": "Schriftgröße"
+  },
+  "type": {
+    "example_banner": "Beispiel-Banner"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "response": {
+    "greet": {
+      "label": "Example: greet",
+      "name": "Name"
+    }
+  },
+  "composite": {
+    "banner": {
+      "name": "Example banner",
+      "description": "Shows the last greeting."
+    }
+  },
+  "group": {
+    "look": "Look"
+  },
+  "setting": {
+    "color": "Colour",
+    "size": "Font size"
+  },
+  "type": {
+    "example_banner": "Example banner"
+  }
+}
