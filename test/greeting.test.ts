@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { formatGreeting } from '../src/shared/greeting.js';
 import shared from '../src/shared/index.js';
 import { GREET_KIND } from '../src/shared/ids.js';
@@ -9,12 +9,18 @@ describe('formatGreeting', () => {
 });
 
 describe('shared module', () => {
-  // The shared factory ignores the SDK here, so a stub is enough.
-  const out = shared({ apiVersion: 1, actions: {} as never });
-  it('declares the greet response for its own node kind', () => {
-    expect(out.responseTypes?.[GREET_KIND]?.nodeKind).toBe(GREET_KIND);
+  // A stub of the injected SDK: only what the factory calls.
+  const sinkStep = vi.fn((type: string, def: { nodeKind: string }) => ({ type, nodeKind: def.nodeKind }));
+  const out = shared({ apiVersion: 2, actions: { sinkStep } as never });
+  it('declares the greet step for its own node kind', () => {
+    expect(sinkStep).toHaveBeenCalledWith(GREET_KIND, expect.objectContaining({ nodeKind: GREET_KIND, fields: ['name'] }));
+    expect(out.stepTypes?.map((s) => s.type)).toEqual([GREET_KIND]);
+  });
+  it('its preset uses the greet step', () => {
+    expect(out.actionPresets?.[0]?.steps).toEqual([{ type: GREET_KIND }]);
   });
   it('prefixes every contribution with the plugin id', () => {
     for (const c of out.compositeTypes ?? []) expect(c.type.startsWith('example_')).toBe(true);
+    for (const p of out.actionPresets ?? []) expect(p.id.startsWith('example_')).toBe(true);
   });
 });

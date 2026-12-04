@@ -1,9 +1,18 @@
 {
-  "response": {
-    "greet": {
+  "steps": {
+    "example_greet": {
       "label": "Beispiel: grüßen",
-      "name": "Name"
+      "description": "Zeigt einen Gruß auf jeder Beispiel-Banner-Ebene."
     }
+  },
+  "presets": {
+    "example_hotkey_greet": {
+      "label": "Gruß per Tastenkürzel",
+      "description": "Ein Tastenkürzel, das einen Gruß zeigt."
+    }
+  },
+  "field": {
+    "name": "Name"
   },
   "composite": {
     "banner": {

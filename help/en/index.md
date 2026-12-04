@@ -3,10 +3,11 @@
 Replace this page with your plugin's documentation. Section ids in `{#…}` can be
 targeted by help buttons.
 
-## Greet response {#greet}
+## Greet step {#greet}
 
-Add an Action (for example a Hotkey), choose the response **Example: greet** and
-enter a name. When the action runs, the greeting appears on every
+Add the ready-made action **Hotkey greeting** (Actions tab → drawer →
+**Actions** → **Example**), or add the step **Example: greet** to any action,
+and enter a name. When the action runs, the greeting appears on every
 **Example banner** layer.
 
 ## Banner layer {#banner}

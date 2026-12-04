@@ -17,8 +17,8 @@ registry) and unpacks:
 ```
 plugin.json   id, version, apiVersion, vspark version range, names, network hosts
 backend.mjs   runs in the vspark server: nodes, account providers, services
-shared.mjs    runs in server AND editor: Action kinds, responses, layer composites
-ui.mjs        optional React components (custom Action forms)
+shared.mjs    runs in server AND editor: Action trigger / step types, presets, layer composites
+ui.mjs        optional React components (custom step / trigger forms; reserved)
 locales/      en + de strings, namespace plugin-<id>
 help/         en + de help pages
 ```
@@ -31,15 +31,16 @@ help/         en + de help pages
   decorators and `Node` base class from `sdk.signal` — which is why node classes
   are defined inside a function (see `src/backend/nodes/greet.ts`).
 - **Prefix everything with the plugin id**: node kinds (`example_greet`),
-  Action kinds, response types, composite types, data fields (`exampleGreeting`).
+  trigger / step types, presets, composite types, data fields (`exampleGreeting`).
 - **`shared` stays pure**: no Node APIs, no DOM, no network.
-- **Prefer declarative UI**: response fields and Action forms are described as
+- **Prefer declarative UI**: step and trigger forms are described as
   `FormField` lists that vspark renders; layers are feed-layer templates. Only
   reach for `ui.mjs` when that is not enough.
 - **Do not subclass decorated node classes**; write each node class out.
 - Every user-visible string goes into `locales/en` **and** `locales/de`. Keys the
-  host looks up: `kinds.<kind>.label|description` (Action kinds), the `label` you
-  give response types / form fields, and for layer widgets `type.<type>`,
+  host looks up: `steps.<type>.label|description`, `triggers.<type>.label|description`,
+  `presets.<id>.label|description`, the `label` you give form fields and step
+  inputs, and for layer widgets `type.<type>`,
   `group.<group>`, `setting.<key>`, `option.<key>.<option>`.
 - Editor features talk to the backend through mesh data (`ctx.data.publish`),
   never through `ctx.http.router()` — that router is for outside callers
@@ -51,7 +52,7 @@ help/         en + de help pages
 2. Change `id`, `name`, `description`, `author`, `homepage`, `network` in
    `plugin.json` and `PLUGIN_ID` in `src/shared/ids.ts`; rename the package in
    `package.json`.
-3. Replace the example node, response and banner layer; update `locales/` and
+3. Replace the example node, step, preset and banner layer; update `locales/` and
    `help/`.
 4. `pnpm install && pnpm lint && pnpm test`.
 

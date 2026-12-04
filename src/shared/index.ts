@@ -1,21 +1,37 @@
 // shared.mjs — loaded by the vspark backend AND the editor. Keep it pure: no
 // Node APIs, no DOM, no network. It declares what the plugin adds to the
-// Actions panel and the layer palette.
+// Actions drawer and the layer palette (plugin API 2).
 import type { SharedFactory } from '@vspark/plugin-sdk';
 import { GREET_KIND, GREETING_FIELD, PLUGIN_ID } from './ids.js';
 
-const factory: SharedFactory = () => ({
-  // Usable as the response of a Hotkey, Chat keyword, Keyword combo,
-  // Redemption or Named trigger action.
-  responseTypes: {
-    [GREET_KIND]: {
+const factory: SharedFactory = (sdk) => ({
+  // A step: what an action does. It runs after any trigger (a hotkey, a chat
+  // command, a channel point reward, …). `sinkStep` fires one node and feeds
+  // its `fields` from the step's settings. Label: `steps.<type>.label`.
+  // A step that needs something from the trigger (the viewer, the chat text)
+  // declares `inputs` and writes its own `build` instead.
+  stepTypes: [
+    sdk.actions.sinkStep(GREET_KIND, {
       nodeKind: GREET_KIND,
-      entryPort: 'fire',
+      icon: '👋',
       fields: ['name'],
-      label: 'response.greet.label',
-      form: [{ path: 'name', control: 'text', label: 'response.greet.name' }],
+      defaults: () => ({ name: '' }),
+      form: [{ path: 'name', control: 'text', label: 'field.name' }],
+    }),
+  ],
+
+  // A ready-made action (trigger + steps) for the drawer's Actions tab.
+  // Triggers may be vspark's (hotkey, chat_command, redemption, …) or the
+  // plugin's own `triggerTypes`. Label: `presets.<id>.label`.
+  actionPresets: [
+    {
+      id: `${PLUGIN_ID}_hotkey_greet`,
+      label: `presets.${PLUGIN_ID}_hotkey_greet.label`,
+      icon: '👋',
+      trigger: { type: 'hotkey' },
+      steps: [{ type: GREET_KIND }],
     },
-  },
+  ],
 
   // A compound layer: one feed layer that shows the last greeting. The data
   // comes from the backend (`ctx.data.publish`), so the layer needs no graph.

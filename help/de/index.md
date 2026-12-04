@@ -3,11 +3,12 @@
 Ersetze diese Seite durch die Dokumentation deines Plugins. Abschnitts-IDs in
 `{#…}` können von Hilfe-Buttons angesteuert werden.
 
-## Reaktion „Grüßen" {#greet}
+## Schritt „Grüßen" {#greet}
 
-Lege eine Aktion an (zum Beispiel einen Hotkey), wähle die Reaktion
-**Beispiel: grüßen** und gib einen Namen ein. Wenn die Aktion läuft, erscheint
-der Gruß auf jeder **Beispiel-Banner**-Ebene.
+Füge die fertige Aktion **Gruß per Tastenkürzel** hinzu (Tab Aktionen → Bereich
+unten → **Aktionen** → **Beispiel**) oder gib einer beliebigen Aktion den
+Schritt **Beispiel: grüßen**, und trag einen Namen ein. Wenn die Aktion läuft,
+erscheint der Gruß auf jeder **Beispiel-Banner**-Ebene.
 
 ## Banner-Ebene {#banner}
 

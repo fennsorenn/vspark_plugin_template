@@ -1,9 +1,18 @@
 {
-  "response": {
-    "greet": {
+  "steps": {
+    "example_greet": {
       "label": "Example: greet",
-      "name": "Name"
+      "description": "Shows a greeting on every Example banner layer."
     }
+  },
+  "presets": {
+    "example_hotkey_greet": {
+      "label": "Hotkey greeting",
+      "description": "A hotkey that shows a greeting."
+    }
+  },
+  "field": {
+    "name": "Name"
   },
   "composite": {
     "banner": {
