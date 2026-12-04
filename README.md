@@ -5,10 +5,8 @@ GitHub this repository is meant to be a **template repository** — click
 **Use this template** rather than forking, so each plugin gets its own clean
 history and can be private.
 
-> **SDK:** `sdk-preview/` is a copy of `@vspark/plugin-sdk` 0.1.0 (vspark
-> `packages/plugin-sdk`). Once it is published to npm, replace
-> `"@vspark/plugin-sdk": "file:./sdk-preview"` in `package.json` with the npm
-> version and delete `sdk-preview/`. Host documentation: vspark
+> **SDK:** typings come from the npm package `@vspark/plugin-sdk` (vspark
+> `packages/plugin-sdk`). Host documentation: vspark
 > `dev-notes/modules/plugins.md`.
 
 ## What a plugin is
