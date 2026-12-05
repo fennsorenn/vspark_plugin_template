@@ -6,17 +6,16 @@ import { GREET_KIND, GREETING_FIELD, PLUGIN_ID } from './ids.js';
 
 const factory: SharedFactory = (sdk) => ({
   // A step: what an action does. It runs after any trigger (a hotkey, a chat
-  // command, a channel point reward, …). `sinkStep` fires one node and feeds
-  // its `fields` from the step's settings. Label: `steps.<type>.label`.
-  // A step that needs something from the trigger (the viewer, the chat text)
-  // declares `inputs` and writes its own `build` instead.
+  // command, a channel point reward, …). `sinkStep` fires one node; each of
+  // its `inputs` feeds the node's port of the same name. The user writes an
+  // input as a template over what the trigger provides — `${user}` (the
+  // viewer), `${message}` (the chat text), or plain text. Plain settings go
+  // in `fields` + `form` instead. Label: `steps.<type>.label`.
   stepTypes: [
     sdk.actions.sinkStep(GREET_KIND, {
       nodeKind: GREET_KIND,
       icon: '👋',
-      fields: ['name'],
-      defaults: () => ({ name: '' }),
-      form: [{ path: 'name', control: 'text', label: 'field.name' }],
+      inputs: [{ name: 'name', type: 'text', label: 'input.name', default: '${user}' }],
     }),
   ],
 
@@ -29,7 +28,8 @@ const factory: SharedFactory = (sdk) => ({
       label: `presets.${PLUGIN_ID}_hotkey_greet.label`,
       icon: '👋',
       trigger: { type: 'hotkey' },
-      steps: [{ type: GREET_KIND }],
+      // A hotkey has no viewer: the preset greets a fixed name.
+      steps: [{ type: GREET_KIND, inputs: { name: 'everyone' } }],
     },
   ],
 

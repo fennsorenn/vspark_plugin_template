@@ -11,9 +11,6 @@
       "description": "Ein Tastenkürzel, das einen Gruß zeigt."
     }
   },
-  "field": {
-    "name": "Name"
-  },
   "composite": {
     "banner": {
       "name": "Beispiel-Banner",
@@ -29,5 +26,8 @@
   },
   "type": {
     "example_banner": "Beispiel-Banner"
+  },
+  "input": {
+    "name": "Name"
   }
 }

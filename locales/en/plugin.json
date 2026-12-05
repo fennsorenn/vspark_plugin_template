@@ -11,9 +11,6 @@
       "description": "A hotkey that shows a greeting."
     }
   },
-  "field": {
-    "name": "Name"
-  },
   "composite": {
     "banner": {
       "name": "Example banner",
@@ -29,5 +26,8 @@
   },
   "type": {
     "example_banner": "Example banner"
+  },
+  "input": {
+    "name": "Name"
   }
 }

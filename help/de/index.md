@@ -7,8 +7,9 @@ Ersetze diese Seite durch die Dokumentation deines Plugins. Abschnitts-IDs in
 
 Füge die fertige Aktion **Gruß per Tastenkürzel** hinzu (Tab Aktionen → Bereich
 unten → **Aktionen** → **Beispiel**) oder gib einer beliebigen Aktion den
-Schritt **Beispiel: grüßen**, und trag einen Namen ein. Wenn die Aktion läuft,
-erscheint der Gruß auf jeder **Beispiel-Banner**-Ebene.
+Schritt **Beispiel: grüßen**. Sein **Name** ist standardmäßig `${user}` (der
+Zuschauer); gib stattdessen einen festen Namen ein oder mische beides. Wenn die
+Aktion läuft, erscheint der Gruß auf jeder **Beispiel-Banner**-Ebene.
 
 ## Banner-Ebene {#banner}
 
